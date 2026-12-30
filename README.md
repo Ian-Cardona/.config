@@ -17,10 +17,11 @@ mkdir -p ~/.config
 ln -s ~/Developer/config/<tool> ~/.config/<tool>
 ```
 
-tmux is the exception. Its config links to the home folder:
+tmux and zsh are the exceptions. Their configs link to the home folder:
 
 ```sh
 ln -s ~/Developer/config/tmux/tmux.conf ~/.tmux.conf
+ln -s ~/Developer/config/zsh/.zshrc ~/.zshrc
 ```
 
 If the target already exists, move it out of the way first.
