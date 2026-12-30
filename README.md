@@ -10,6 +10,12 @@ Clone the repository:
 git clone https://github.com/Ian-Cardona/.config.git ~/Developer/config
 ```
 
+Install the apps and tools with [Homebrew](https://brew.sh):
+
+```sh
+brew bundle --file ~/Developer/config/Brewfile
+```
+
 Each tool has its own folder. Symlink the ones you want into `~/.config`:
 
 ```sh
@@ -17,14 +23,26 @@ mkdir -p ~/.config
 ln -s ~/Developer/config/<tool> ~/.config/<tool>
 ```
 
-tmux and zsh are the exceptions. Their configs link to the home folder:
+tmux, zsh and Starship are the exceptions. They link a single file:
 
 ```sh
 ln -s ~/Developer/config/tmux/tmux.conf ~/.tmux.conf
 ln -s ~/Developer/config/zsh/.zshrc ~/.zshrc
+ln -s ~/Developer/config/starship/starship.toml ~/.config/starship.toml
 ```
 
 If the target already exists, move it out of the way first.
+
+### Claude tab colours
+
+Colours the tmux tab that Claude Code runs in: yellow working, green done, red needs you.
+
+```sh
+mkdir -p ~/.claude/hooks
+ln -s ~/Developer/config/claude/tmux-tab-color.sh ~/.claude/hooks/tmux-tab-color.sh
+```
+
+Then copy the `hooks` block from `claude/hooks.json` into `~/.claude/settings.json`.
 
 ## Secrets
 

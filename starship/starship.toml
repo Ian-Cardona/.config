@@ -1,0 +1,57 @@
+# Colour names follow the Ghostty theme, so changing that changes the prompt too.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = "$directory$git_branch$git_state$git_status$python$character"
+right_format = "$cmd_duration$golang$nodejs$rust$dotnet$terraform"
+
+[directory]
+style = "bold yellow"
+truncation_length = 6
+truncate_to_repo = true
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = " "
+style = "cyan"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "red"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+
+# only shows the active virtual environment
+[python]
+format = '([\($virtualenv\)]($style) )'
+style = "blue"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+# --- right side ---
+[cmd_duration]
+min_time = 2000
+format = "[$duration]($style) "
+style = "bright-black"
+
+[golang]
+format = "[go $version]($style) "
+style = "bright-black"
+
+[nodejs]
+format = "[node $version]($style) "
+style = "bright-black"
+
+[rust]
+format = "[rust $version]($style) "
+style = "bright-black"
+
+[dotnet]
+format = "[.net $version]($style) "
+style = "bright-black"
+
+[terraform]
+format = "[tf $version]($style) "
+style = "bright-black"
