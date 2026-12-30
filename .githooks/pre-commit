@@ -1,0 +1,22 @@
+#!/bin/sh
+# Blocks commits that contain likely secrets or zsh files with syntax errors.
+# If it is wrong about a line, commit once with: git commit --no-verify
+
+fail=0
+secrets='gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|BEGIN [A-Z ]*PRIVATE KEY|(token|secret|password|passwd|api_?key)[A-Za-z_]*["'\'']? *[=:] *["'\'']?[A-Za-z0-9/+_-]{16,}'
+
+hits=$(git diff --cached --no-color -U0 | grep -E '^\+' | grep -vE '^\+\+\+' | grep -iE "$secrets" | cut -c1-24)
+if [ -n "$hits" ]; then
+  echo "BLOCKED: this looks like a secret (start of each line shown):"
+  echo "$hits"
+  fail=1
+fi
+
+for f in $(git diff --cached --name-only --diff-filter=ACM -- zsh); do
+  if ! git show ":$f" | zsh -n /dev/stdin; then
+    echo "BLOCKED: $f has a syntax error"
+    fail=1
+  fi
+done
+
+exit $fail

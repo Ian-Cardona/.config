@@ -1,0 +1,10 @@
+.DS_Store
+*.local
+*.bak
+.env
+.env.*
+*.pem
+*.key
+id_*
+.zsh_history
+.zcompdump*

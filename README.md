@@ -29,3 +29,11 @@ If the target already exists, move it out of the way first.
 ## Secrets
 
 Do not commit tokens, keys, or credentials.
+Private settings go in `~/.zshrc.local`, which is outside this repo.
+
+A check runs before each commit and blocks likely secrets and broken zsh files.
+Turn it on once after cloning:
+
+```sh
+git config core.hooksPath .githooks
+```

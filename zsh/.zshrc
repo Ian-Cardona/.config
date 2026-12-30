@@ -24,9 +24,11 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'  # ignore case
 export FZF_CTRL_T_COMMAND="fd --type f --hidden --exclude .git"  # skips files git ignores
 command -v fzf >/dev/null && source <(fzf --zsh)
 
-# --- aliases ---
-alias v="nvim"
-alias lg="lazygit"
+# --- aliases: in aliases.zsh, next to this file ---
+[ -r "${${(%):-%x}:A:h}/aliases.zsh" ] && source "${${(%):-%x}:A:h}/aliases.zsh"
+
+# --- private settings for this Mac only; never in the repo ---
+[ -r "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 
 # --- prompt ---
 command -v starship >/dev/null && eval "$(starship init zsh)"
