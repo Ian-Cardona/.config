@@ -1,57 +1,30 @@
 # .config
 
-Personal configuration files for macOS.
+My macOS dotfiles: Ghostty, tmux, zsh, Starship, Neovim, btop.
 
-## Setup
-
-Clone the repository:
+## Install
 
 ```sh
 git clone https://github.com/Ian-Cardona/.config.git ~/Developer/config
-```
-
-Install the apps and tools with [Homebrew](https://brew.sh):
-
-```sh
-brew bundle --file ~/Developer/config/Brewfile
-```
-
-Each tool has its own folder. Symlink the ones you want into `~/.config`:
-
-```sh
-mkdir -p ~/.config
-ln -s ~/Developer/config/<tool> ~/.config/<tool>
-```
-
-tmux, zsh and Starship are the exceptions. They link a single file:
-
-```sh
-ln -s ~/Developer/config/tmux/tmux.conf ~/.tmux.conf
-ln -s ~/Developer/config/zsh/.zshrc ~/.zshrc
-ln -s ~/Developer/config/starship/starship.toml ~/.config/starship.toml
-```
-
-If the target already exists, move it out of the way first.
-
-### Claude tab colours
-
-Colours the tmux tab that Claude Code runs in: yellow working, green done, red needs you.
-
-```sh
-mkdir -p ~/.claude/hooks
-ln -s ~/Developer/config/claude/tmux-tab-color.sh ~/.claude/hooks/tmux-tab-color.sh
-```
-
-Then copy the `hooks` block from `claude/hooks.json` into `~/.claude/settings.json`.
-
-## Secrets
-
-Do not commit tokens, keys, or credentials.
-Private settings go in `~/.zshrc.local`, which is outside this repo.
-
-A check runs before each commit and blocks likely secrets and broken zsh files.
-Turn it on once after cloning:
-
-```sh
+cd ~/Developer/config
+brew bundle
 git config core.hooksPath .githooks
+
+mkdir -p ~/.config ~/.claude/hooks
+ln -s $PWD/ghostty ~/.config/ghostty
+ln -s $PWD/nvim ~/.config/nvim
+ln -s $PWD/btop ~/.config/btop
+ln -s $PWD/starship/starship.toml ~/.config/starship.toml
+ln -s $PWD/tmux/tmux.conf ~/.tmux.conf
+ln -s $PWD/zsh/.zshrc ~/.zshrc
+ln -s $PWD/claude/tmux-tab-color.sh ~/.claude/hooks/tmux-tab-color.sh
 ```
+
+Move any existing configs first.
+
+## Notes
+
+- tmux prefix is `Ctrl+Space`. Turn off the macOS input source shortcut or it won't work.
+- Claude Code colours its tmux tab. Needs the hooks from `claude/hooks.json` in `~/.claude/settings.json`.
+- Private shell stuff goes in `~/.zshrc.local`, not here.
+- The pre-commit hook blocks secrets and broken zsh files.
